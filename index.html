@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink Indonesia Clock</title>
+    <style>
+        /* CSS: Desain Jam Pink Aesthetic */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #ffe4e1; /* Misty Rose background */
+            color: #d81b60; /* Deep Pink text */
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Bingkai Jam */
+        .clock {
+            width: 320px;
+            height: 320px;
+            background: #fff;
+            border-radius: 50%;
+            border: 12px solid #ff85a1; /* Soft Pink Border */
+            position: relative;
+            box-shadow: 0 10px 30px rgba(216, 27, 96, 0.2), 
+                        inset 0 0 20px rgba(255, 133, 161, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Titik Tengah */
+        .clock::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #d81b60;
+            border-radius: 50%;
+            z-index: 100;
+        }
+
+        /* Angka Jam */
+        .clock span {
+            position: absolute;
+            inset: 15px;
+            text-align: center;
+            transform: rotate(calc(30deg * var(--i)));
+            font-weight: bold;
+            font-size: 1.4rem;
+            color: #ff4d6d;
+        }
+
+        .clock span b {
+            display: inline-block;
+            transform: rotate(calc(-30deg * var(--i)));
+        }
+
+        /* Jarum Jam */
+        .hand {
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            transform-origin: bottom;
+            border-radius: 10px;
+        }
+
+        .hour-hand {
+            width: 8px;
+            height: 70px;
+            background: #d81b60;
+            bottom: 50%;
+            z-index: 10;
+        }
+
+        .min-hand {
+            width: 5px;
+            height: 100px;
+            background: #ff758f;
+            bottom: 50%;
+            z-index: 11;
+        }
+
+        .sec-hand {
+            width: 2px;
+            height: 120px;
+            background: #ffccd5;
+            bottom: 50%;
+            z-index: 12;
+        }
+
+        /* Info Teks */
+        .info {
+            text-align: center;
+        }
+
+        #digital-clock {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 0px #fff;
+        }
+
+        #date-text {
+            font-size: 1rem;
+            background: #ffb3c1;
+            padding: 5px 15px;
+            border-radius: 20px;
+            color: #fff;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2 style="letter-spacing: 3px; font-size: 14px;">WIB • INDONESIA</h2>
+        
+        <div class="clock">
+            <span style="--i:1"><b>1</b></span>
+            <span style="--i:2"><b>2</b></span>
+            <span style="--i:3"><b>3</b></span>
+            <span style="--i:4"><b>4</b></span>
+            <span style="--i:5"><b>5</b></span>
+            <span style="--i:6"><b>6</b></span>
+            <span style="--i:7"><b>7</b></span>
+            <span style="--i:8"><b>8</b></span>
+            <span style="--i:9"><b>9</b></span>
+            <span style="--i:10"><b>10</b></span>
+            <span style="--i:11"><b>11</b></span>
+            <span style="--i:12"><b>12</b></span>
+
+            <div class="hand hour-hand" id="hr"></div>
+            <div class="hand min-hand" id="mn"></div>
+            <div class="hand sec-hand" id="sc"></div>
+        </div>
+
+        <div class="info">
+            <div id="digital-clock">00:00:00</div>
+            <div id="date-text">Memuat Tanggal...</div>
+        </div>
+    </div>
+
+    <script>
+        function updateTime() {
+            // Memaksa waktu ke zona Indonesia (WIB)
+            const options = { timeZone: "Asia/Jakarta" };
+            const now = new Date(new Date().toLocaleString("en-US", options));
+
+            const hh = now.getHours();
+            const mm = now.getMinutes();
+            const ss = now.getSeconds();
+
+            // Hitung Rotasi (Smooth movement untuk jarum jam dan menit)
+            const hrRotation = (30 * hh) + (mm / 2);
+            const mnRotation = (6 * mm) + (ss / 10);
+            const scRotation = 6 * ss;
+
+            document.getElementById('hr').style.transform = `rotate(${hrRotation}deg)`;
+            document.getElementById('mn').style.transform = `rotate(${mnRotation}deg)`;
+            document.getElementById('sc').style.transform = `rotate(${scRotation}deg)`;
+
+            // Tampilan Digital
+            const displayH = hh.toString().padStart(2, '0');
+            const displayM = mm.toString().padStart(2, '0');
+            const displayS = ss.toString().padStart(2, '0');
+            document.getElementById('digital-clock').innerText = `${displayH}:${displayM}:${displayS}`;
+
+            // Tanggal Indonesia
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('date-text').innerText = now.toLocaleDateString('id-ID', dateOptions);
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>
